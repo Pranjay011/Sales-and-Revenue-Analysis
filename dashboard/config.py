@@ -1,4 +1,3 @@
-"""Static configuration: themes, fonts and file locations."""
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -8,7 +7,6 @@ CSS_FILE = Path(__file__).resolve().parent / "assets" / "style.css"
 FONT_BODY = "Plus Jakarta Sans, sans-serif"
 FONT_HEAD = "Space Grotesk, sans-serif"
 
-# Every theme is dark. "cw" is the chart colour sequence (first three = accents).
 THEMES = {
     "🟣 Midnight": dict(bg="#0A0C16", sf="#10142A", sf2="#171C38", bd="#262C52", tx="#EEF0FA", mu="#9AA1C3",
                         cw=["#7C83FF", "#FF7AC6", "#5EEAD4", "#FBBF24", "#60A5FA", "#C4B5FD"]),
