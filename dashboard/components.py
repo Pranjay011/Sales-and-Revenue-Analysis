@@ -1,4 +1,3 @@
-"""Reusable UI pieces: cards, headings, themed chart wrapper, KPI cards."""
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -12,16 +11,14 @@ CARD_ICONS = {"product": "🏆", "category": "🧩", "region": "🌍", "month-ov
 
 
 def card(name: str):
-    """A styled container. The key becomes a CSS class (st-key-card-<name>)."""
     try:
         return st.container(key=f"card-{name}")
-    except TypeError:  # very old Streamlit versions do not support container keys
+    except TypeError:  
         return st.container()
 
 
 
 def style_figure(fig: go.Figure, height: int = 380) -> go.Figure:
-    """Apply the active theme to a Plotly figure."""
     PAL, ACCENT, _, _ = colors()
     fig.update_layout(
         template="plotly_dark",
@@ -42,7 +39,6 @@ def style_figure(fig: go.Figure, height: int = 380) -> go.Figure:
 
 
 def show_chart(fig: go.Figure, height: int = 380) -> None:
-    """Render a themed chart (compatible with different Streamlit versions)."""
     style_figure(fig, height)
     config = {"displayModeBar": False}
     try:
