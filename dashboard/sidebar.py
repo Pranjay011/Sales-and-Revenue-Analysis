@@ -1,4 +1,3 @@
-"""Sidebar: theme picker, data source selection and filters."""
 import tempfile
 
 import pandas as pd
@@ -65,12 +64,12 @@ def render_sidebar() -> tuple[pd.DataFrame, str]:
         )
         st.stop()
 
-    # ---- Filters: three simple dropdowns, each with an "All" option ----
+
     years = [ALL] + sorted(df["OrderDate"].dt.year.unique().tolist(), reverse=True)
     regions = [ALL] + sorted(df["Region"].unique().tolist())
     categories = [ALL] + sorted(df["ProductCategory"].unique().tolist())
 
-    # Reset a filter if its previously selected value does not exist in the new dataset
+   
     for key, options in (("f_year", years), ("f_region", regions), ("f_category", categories)):
         if st.session_state.get(key, ALL) not in options:
             st.session_state[key] = ALL
@@ -90,7 +89,7 @@ def render_sidebar() -> tuple[pd.DataFrame, str]:
         sel_category = st.selectbox("🏷️ Category", categories, key="f_category")
         st.button("🔄 Reset filters", on_click=reset_filters)
 
-    # ---- Apply filters ----
+  
     filtered_df = df
     if sel_year != ALL:
         filtered_df = filtered_df[filtered_df["OrderDate"].dt.year == sel_year]
