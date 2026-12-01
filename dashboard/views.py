@@ -1,4 +1,4 @@
-"""Main page: hero banner, KPI cards, business insights and the explore sections."""
+
 import html
 import re
 
@@ -67,7 +67,6 @@ def render_insights(df: pd.DataFrame) -> None:
     st.markdown(f"<div class='ins-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------------- sections
 def _trends(df: pd.DataFrame) -> None:
     with card("trend"):
         heading("Performance over time", "Pick a metric, then use 3M / 6M / 1Y to zoom in")
@@ -140,11 +139,7 @@ _RENDERERS = [_trends, _products, _regions, _profitability, _raw_data]
 
 
 def render_sections(df: pd.DataFrame) -> None:
-    """Section selector + the chosen section.
-
-    A radio is used instead of st.tabs because st.tabs jumps back to the first
-    tab whenever a widget (such as the slider) triggers a rerun.
-    """
+  
     st.markdown("<div class='sec-title'>Explore</div>", unsafe_allow_html=True)
     section = st.radio("Section", SECTIONS, horizontal=True, key="section", label_visibility="collapsed")
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
