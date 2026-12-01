@@ -1,4 +1,3 @@
-"""Data loading (CSV / Excel / SQLite / SQL connection) and validation."""
 import sqlite3
 from pathlib import Path
 
@@ -15,7 +14,6 @@ REQUIRED_COLUMNS = [
 
 
 class DataLoadError(Exception):
-    """Raised when data cannot be loaded or fails validation."""
 
 
 def clean_and_validate(df: pd.DataFrame) -> pd.DataFrame:
