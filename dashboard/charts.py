@@ -1,4 +1,4 @@
-"""Plotly charts. All of them read the active theme through colors()."""
+
 import plotly.express as px
 import plotly.graph_objects as go
 
