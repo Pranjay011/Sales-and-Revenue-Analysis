@@ -1,4 +1,3 @@
-"""KPI calculations. Only "Completed" orders count towards revenue and profit."""
 import pandas as pd
 
 
