@@ -1,10 +1,3 @@
-"""
-Sales & Revenue Analysis Dashboard
-==================================
-Entry point.  Run with:
-
-    python -m streamlit run app.py
-"""
 import streamlit as st
 
 st.set_page_config(
